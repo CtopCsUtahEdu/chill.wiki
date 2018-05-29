@@ -38,8 +38,11 @@ Note that for both CMake and automake builds, all these extra variables may be s
 
 CHiLL takes a single python script file as an argument.
 
-
+trmm.py:
 ```Python
+# Unroll-and-jam nonrectangular loop nest using example of triangular
+# matrix multiply. Compare with paper "Register Tiling in
+# Nonrectangular Iteration Spaces" by Jimenez et al, TOPLAS 2002.
 from chill import *
 
 source('trmm.c')
