@@ -6,7 +6,7 @@ CHiLL is a source-to-source translator for composing high level loop transformat
 
 ### Install Prerequisites
 
-1. Install a boost version for Rose.
+1. Install [a boost version for Rose](install-boost).
 2. Install Rose.
 3. Install isl from repository. [optional but recomended]
 4. Install IEGenLib
