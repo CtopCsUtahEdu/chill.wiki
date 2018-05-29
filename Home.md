@@ -36,26 +36,72 @@ Note that for both CMake and automake builds, all these extra variables may be s
 
 ### Running CHiLL (example)
 
-CHiLL takes a single python script file as an argument.
+CHiLL takes a single python script file as an argument, and the script file will reference a C source file.
 
-trmm.py:
+For example, here is the script file fuse_distribute.script.py
 ```Python
-# Unroll-and-jam nonrectangular loop nest using example of triangular
-# matrix multiply. Compare with paper "Register Tiling in
-# Nonrectangular Iteration Spaces" by Jimenez et al, TOPLAS 2002.
+# Basic illustration of loop fusion and distribution.
+
 from chill import *
 
-source('trmm.c')
-procedure('trmm')
+source('fuse_distribute.c')
+destination('fuse_distributemodified.c')
+procedure('foo')
 loop(0)
 
+# initially fused as much as possible
 original()
-unroll(0,2,2)
-unroll(0,3,2)
 print_code()
+
+# distribute the first two statements
+distribute([0,1], 2)
+print_code()
+
+# prepare the third statement for fusion
+shift([2], 2, 1)
+print_code()
+
+# fuse the last two statements
+fuse([1,2],2)
+print_code()
+
 ```
 
-`chill SCRIPT_FILE_NAME`
+And the source file fuse_distribute.c
+```C
+
+void foo(double A[100], double B[100]) {
+    int i, j;
+    for(i = 0; i < 100; i++) {
+        for(j = 0; j < 100; j++) {
+            A[j] = 1.0;
+        }
+        for(j = 0; j < 100; j++) {
+            B[j] = 1.0;
+        }
+        for(j = 0; j < 99; j++) {
+            B[j] = B[j+1]*A[j];
+        }
+    }
+}
+```
+
+`chill fuse_distribute.script.py` will generate the destination source file fuse_distributemodified.c
+```C
+void foo(double A[100], double B[100]) {
+  int t4;
+  int t2;
+  for (t2 = 0; t2 <= 99; t2 += 1) {
+    for (t4 = 0; t4 <= 99; t4 += 1) 
+      A[t4] = 1;
+    B[0] = 1;
+    for (t4 = 1; t4 <= 99; t4 += 1) {
+      B[t4] = 1;
+      B[t4 - 1] = B[t4 - 1 + 1] * A[t4 - 1];
+    }
+  }
+}
+```
 
 ### Examples and Testcases for CHiLL
 
