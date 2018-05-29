@@ -34,7 +34,23 @@ Note: you can also create the build directory somewhere else and substitute `..`
 
 Note that for both CMake and automake builds, all these extra variables may be specified in the environment so that they don't need to be specified each time. If something is wrong please following the error message, they usually provides a detailed report of what is missing or possibly misplaces.
 
-### Running CHiLL
+### Running CHiLL (example)
+
+CHiLL takes a single python script file as an argument.
+
+
+```Python
+from chill import *
+
+source('trmm.c')
+procedure('trmm')
+loop(0)
+
+original()
+unroll(0,2,2)
+unroll(0,3,2)
+print_code()
+```
 
 `chill SCRIPT_FILE_NAME`
 
