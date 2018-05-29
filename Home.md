@@ -105,6 +105,6 @@ void foo(double A[100], double B[100]) {
 
 ### Examples and Testcases for CHiLL
 
-Testcases and examples for CHiLL can be found under examples/chill/testcases. Testcases and exemples for Cuda-CHiLL can be found under exaples/cuda-chill/testcases.
+Additional examples and testcases for CHiLL can be found under examples/chill/testcases. Testcases and exemples for Cuda-CHiLL can be found under exaples/cuda-chill/testcases.
 
 
