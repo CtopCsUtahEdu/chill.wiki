@@ -17,9 +17,9 @@ Chill can be built from two build systems, CMake or automake. (CMake is recomend
 
 #### CMake
 
-1. clone repository, for example: `git clone https://echo12.cs.utah.edu/dhuth/chill-dev.git`
+1. clone repository, for example: `git clone https://github.com/CtopCsUtahEdu/chill.git`
 2. change directory into the cloned repository & make build directory: `mkdir build; cd build`
-3. build with dependencies `cmake .. -DROSEHOME=<...> -DBOOSTHOME=<...> -DIEGENHOME=<...>` or `cmake .. -DCHILLENV=<>`
+3. build with dependencies `cmake .. -DROSEHOME=<...> -DBOOSTHOME=<...> -DIEGENHOME=<...>` or `cmake .. -DCHILLENV=<...>`
 4. build `make`
 
 Note: you can also create the build directory somewhere else and substitute `..` with where your source is located.
