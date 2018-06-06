@@ -13,7 +13,7 @@ CHiLL is a source-to-source translator for composing high level loop transformat
 
 ### Build CHiLL
 
-Chill can be built from two build systems, CMake or automake. (CMake is recomended for use with CLion)
+CHill can be built from two build systems, CMake or automake. (CMake is recomended for use with CLion)
 
 #### CMake
 
@@ -105,6 +105,6 @@ void foo(double A[100], double B[100]) {
 
 ### Examples and Testcases for CHiLL
 
-Additional examples and testcases for CHiLL can be found under examples/chill/testcases. Testcases and exemples for Cuda-CHiLL can be found under exaples/cuda-chill/testcases.
+Additional examples and testcases for CHiLL can be found under examples/chill/testcases. Testcases and exemples for CUDA-CHiLL can be found under exaples/cuda-chill/testcases.
 
 
